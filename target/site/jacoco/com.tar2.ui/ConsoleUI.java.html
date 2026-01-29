@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConsoleUI.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Validación TAR2</a> &gt; <a href="index.source.html" class="el_package">com.tar2.ui</a> &gt; <span class="el_source">ConsoleUI.java</span></div><h1>ConsoleUI.java</h1><pre class="source lang-java linenums">package com.tar2.ui;
+
+import com.tar2.calculator.Calculator;
+import com.tar2.service.UserService;
+import com.tar2.validator.EmailValidator;
+
+import java.util.Scanner;
+
+/**
+ * Interfaz de línea de comandos para interactuar con el usuario
+ */
+public class ConsoleUI {
+    private final Scanner scanner;
+    private final Calculator calculator;
+    private final EmailValidator emailValidator;
+    private final UserService userService;
+    
+<span class="nc" id="L18">    public ConsoleUI() {</span>
+<span class="nc" id="L19">        this.scanner = new Scanner(System.in);</span>
+<span class="nc" id="L20">        this.calculator = new Calculator();</span>
+<span class="nc" id="L21">        this.emailValidator = new EmailValidator();</span>
+<span class="nc" id="L22">        this.userService = new UserService(emailValidator);</span>
+<span class="nc" id="L23">    }</span>
+    
+    /**
+     * Muestra el menú principal
+     */
+    public void showMainMenu() {
+<span class="nc" id="L29">        boolean exit = false;</span>
+        
+<span class="nc bnc" id="L31" title="All 2 branches missed.">        while (!exit) {</span>
+<span class="nc" id="L32">            System.out.println(&quot;\n=== SISTEMA DE VALIDACIÓN Y CÁLCULO TAR2 ===&quot;);</span>
+<span class="nc" id="L33">            System.out.println(&quot;1. Calculadora&quot;);</span>
+<span class="nc" id="L34">            System.out.println(&quot;2. Validación de Email&quot;);</span>
+<span class="nc" id="L35">            System.out.println(&quot;3. Gestión de Usuarios&quot;);</span>
+<span class="nc" id="L36">            System.out.println(&quot;4. Ejecutar todos los tests automáticamente&quot;);</span>
+<span class="nc" id="L37">            System.out.println(&quot;5. Salir&quot;);</span>
+<span class="nc" id="L38">            System.out.print(&quot;\nSeleccione una opción: &quot;);</span>
+            
+<span class="nc" id="L40">            String option = scanner.nextLine();</span>
+            
+<span class="nc bnc" id="L42" title="All 6 branches missed.">            switch (option) {</span>
+                case &quot;1&quot;:
+<span class="nc" id="L44">                    showCalculatorMenu();</span>
+<span class="nc" id="L45">                    break;</span>
+                case &quot;2&quot;:
+<span class="nc" id="L47">                    showEmailValidatorMenu();</span>
+<span class="nc" id="L48">                    break;</span>
+                case &quot;3&quot;:
+<span class="nc" id="L50">                    showUserServiceMenu();</span>
+<span class="nc" id="L51">                    break;</span>
+                case &quot;4&quot;:
+<span class="nc" id="L53">                    runAllTests();</span>
+<span class="nc" id="L54">                    break;</span>
+                case &quot;5&quot;:
+<span class="nc" id="L56">                    exit = true;</span>
+<span class="nc" id="L57">                    System.out.println(&quot;¡Gracias por usar el sistema!&quot;);</span>
+<span class="nc" id="L58">                    break;</span>
+                default:
+<span class="nc" id="L60">                    System.out.println(&quot;Opción no válida. Intente nuevamente.&quot;);</span>
+            }
+<span class="nc" id="L62">        }</span>
+<span class="nc" id="L63">        scanner.close();</span>
+<span class="nc" id="L64">    }</span>
+    
+    /**
+     * Menú para la calculadora
+     */
+    private void showCalculatorMenu() {
+<span class="nc" id="L70">        boolean back = false;</span>
+        
+<span class="nc bnc" id="L72" title="All 2 branches missed.">        while (!back) {</span>
+<span class="nc" id="L73">            System.out.println(&quot;\n=== CALCULADORA ===&quot;);</span>
+<span class="nc" id="L74">            System.out.println(&quot;1. Sumar&quot;);</span>
+<span class="nc" id="L75">            System.out.println(&quot;2. Restar&quot;);</span>
+<span class="nc" id="L76">            System.out.println(&quot;3. Multiplicar&quot;);</span>
+<span class="nc" id="L77">            System.out.println(&quot;4. Dividir&quot;);</span>
+<span class="nc" id="L78">            System.out.println(&quot;5. Factorial&quot;);</span>
+<span class="nc" id="L79">            System.out.println(&quot;6. Potencia&quot;);</span>
+<span class="nc" id="L80">            System.out.println(&quot;7. Módulo (resto)&quot;);</span>
+<span class="nc" id="L81">            System.out.println(&quot;8. Módulo matemático&quot;);</span>
+<span class="nc" id="L82">            System.out.println(&quot;9. Raíz cuadrada&quot;);</span>
+<span class="nc" id="L83">            System.out.println(&quot;10. Realizar múltiples operaciones&quot;);</span>
+<span class="nc" id="L84">            System.out.println(&quot;11. Volver al menú principal&quot;);</span>
+<span class="nc" id="L85">            System.out.print(&quot;\nSeleccione una operación: &quot;);</span>
+            
+<span class="nc" id="L87">            String option = scanner.nextLine();</span>
+            
+<span class="nc bnc" id="L89" title="All 12 branches missed.">            switch (option) {</span>
+                case &quot;1&quot;:
+<span class="nc" id="L91">                    performAddition();</span>
+<span class="nc" id="L92">                    break;</span>
+                case &quot;2&quot;:
+<span class="nc" id="L94">                    performSubtraction();</span>
+<span class="nc" id="L95">                    break;</span>
+                case &quot;3&quot;:
+<span class="nc" id="L97">                    performMultiplication();</span>
+<span class="nc" id="L98">                    break;</span>
+                case &quot;4&quot;:
+<span class="nc" id="L100">                    performDivision();</span>
+<span class="nc" id="L101">                    break;</span>
+                case &quot;5&quot;:
+<span class="nc" id="L103">                    performFactorial();</span>
+<span class="nc" id="L104">                    break;</span>
+                case &quot;6&quot;:
+<span class="nc" id="L106">                    performPower();</span>
+<span class="nc" id="L107">                    break;</span>
+                case &quot;7&quot;:
+<span class="nc" id="L109">                    performModulo();</span>
+<span class="nc" id="L110">                    break;</span>
+                case &quot;8&quot;:
+<span class="nc" id="L112">                    performMathematicalModulo();</span>
+<span class="nc" id="L113">                    break;</span>
+                case &quot;9&quot;:
+<span class="nc" id="L115">                    performSquareRoot();</span>
+<span class="nc" id="L116">                    break;</span>
+                case &quot;10&quot;:
+<span class="nc" id="L118">                    performMultipleOperations();</span>
+<span class="nc" id="L119">                    break;</span>
+                case &quot;11&quot;:
+<span class="nc" id="L121">                    back = true;</span>
+<span class="nc" id="L122">                    break;</span>
+                default:
+<span class="nc" id="L124">                    System.out.println(&quot;Opción no válida.&quot;);</span>
+            }
+<span class="nc" id="L126">        }</span>
+<span class="nc" id="L127">    }</span>
+    
+    /**
+     * Menú para validación de emails
+     */
+    private void showEmailValidatorMenu() {
+<span class="nc" id="L133">        boolean back = false;</span>
+        
+<span class="nc bnc" id="L135" title="All 2 branches missed.">        while (!back) {</span>
+<span class="nc" id="L136">            System.out.println(&quot;\n=== VALIDACIÓN DE EMAIL ===&quot;);</span>
+<span class="nc" id="L137">            System.out.println(&quot;1. Validar email&quot;);</span>
+<span class="nc" id="L138">            System.out.println(&quot;2. Extraer dominio&quot;);</span>
+<span class="nc" id="L139">            System.out.println(&quot;3. Verificar si es email genérico&quot;);</span>
+<span class="nc" id="L140">            System.out.println(&quot;4. Verificar si es email corporativo&quot;);</span>
+<span class="nc" id="L141">            System.out.println(&quot;5. Validar dominio específico&quot;);</span>
+<span class="nc" id="L142">            System.out.println(&quot;6. Validar contra lista de dominios&quot;);</span>
+<span class="nc" id="L143">            System.out.println(&quot;7. Volver al menú principal&quot;);</span>
+<span class="nc" id="L144">            System.out.print(&quot;\nSeleccione una opción: &quot;);</span>
+            
+<span class="nc" id="L146">            String option = scanner.nextLine();</span>
+            
+<span class="nc bnc" id="L148" title="All 8 branches missed.">            switch (option) {</span>
+                case &quot;1&quot;:
+<span class="nc" id="L150">                    validateEmail();</span>
+<span class="nc" id="L151">                    break;</span>
+                case &quot;2&quot;:
+<span class="nc" id="L153">                    extractDomain();</span>
+<span class="nc" id="L154">                    break;</span>
+                case &quot;3&quot;:
+<span class="nc" id="L156">                    checkGenericEmail();</span>
+<span class="nc" id="L157">                    break;</span>
+                case &quot;4&quot;:
+<span class="nc" id="L159">                    checkCorporateEmail();</span>
+<span class="nc" id="L160">                    break;</span>
+                case &quot;5&quot;:
+<span class="nc" id="L162">                    checkSpecificDomain();</span>
+<span class="nc" id="L163">                    break;</span>
+                case &quot;6&quot;:
+<span class="nc" id="L165">                    validateDomainList();</span>
+<span class="nc" id="L166">                    break;</span>
+                case &quot;7&quot;:
+<span class="nc" id="L168">                    back = true;</span>
+<span class="nc" id="L169">                    break;</span>
+                default:
+<span class="nc" id="L171">                    System.out.println(&quot;Opción no válida.&quot;);</span>
+            }
+<span class="nc" id="L173">        }</span>
+<span class="nc" id="L174">    }</span>
+    
+    /**
+     * Menú para gestión de usuarios
+     */
+    private void showUserServiceMenu() {
+<span class="nc" id="L180">        boolean back = false;</span>
+        
+<span class="nc bnc" id="L182" title="All 2 branches missed.">        while (!back) {</span>
+<span class="nc" id="L183">            System.out.println(&quot;\n=== GESTIÓN DE USUARIOS ===&quot;);</span>
+<span class="nc" id="L184">            System.out.println(&quot;1. Registrar usuario&quot;);</span>
+<span class="nc" id="L185">            System.out.println(&quot;2. Iniciar sesión&quot;);</span>
+<span class="nc" id="L186">            System.out.println(&quot;3. Verificar estado de usuario&quot;);</span>
+<span class="nc" id="L187">            System.out.println(&quot;4. Cambiar contraseña&quot;);</span>
+<span class="nc" id="L188">            System.out.println(&quot;5. Verificar si usuario existe&quot;);</span>
+<span class="nc" id="L189">            System.out.println(&quot;6. Volver al menú principal&quot;);</span>
+<span class="nc" id="L190">            System.out.print(&quot;\nSeleccione una opción: &quot;);</span>
+            
+<span class="nc" id="L192">            String option = scanner.nextLine();</span>
+            
+<span class="nc bnc" id="L194" title="All 7 branches missed.">            switch (option) {</span>
+                case &quot;1&quot;:
+<span class="nc" id="L196">                    registerUser();</span>
+<span class="nc" id="L197">                    break;</span>
+                case &quot;2&quot;:
+<span class="nc" id="L199">                    loginUser();</span>
+<span class="nc" id="L200">                    break;</span>
+                case &quot;3&quot;:
+<span class="nc" id="L202">                    checkUserStatus();</span>
+<span class="nc" id="L203">                    break;</span>
+                case &quot;4&quot;:
+<span class="nc" id="L205">                    changePassword();</span>
+<span class="nc" id="L206">                    break;</span>
+                case &quot;5&quot;:
+<span class="nc" id="L208">                    checkUserExists();</span>
+<span class="nc" id="L209">                    break;</span>
+                case &quot;6&quot;:
+<span class="nc" id="L211">                    back = true;</span>
+<span class="nc" id="L212">                    break;</span>
+                default:
+<span class="nc" id="L214">                    System.out.println(&quot;Opción no válida.&quot;);</span>
+            }
+<span class="nc" id="L216">        }</span>
+<span class="nc" id="L217">    }</span>
+    
+    // ========== MÉTODOS PARA CALCULADORA ==========
+    
+    private void performAddition() {
+<span class="nc" id="L222">        System.out.println(&quot;\n=== SUMA ===&quot;);</span>
+        try {
+<span class="nc" id="L224">            System.out.print(&quot;Ingrese primer número: &quot;);</span>
+<span class="nc" id="L225">            int a = Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L226">            System.out.print(&quot;Ingrese segundo número: &quot;);</span>
+<span class="nc" id="L227">            int b = Integer.parseInt(scanner.nextLine());</span>
+            
+<span class="nc" id="L229">            int result = calculator.add(a, b);</span>
+<span class="nc" id="L230">            System.out.println(&quot;Resultado: &quot; + a + &quot; + &quot; + b + &quot; = &quot; + result);</span>
+<span class="nc" id="L231">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L232">            System.out.println(&quot;Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L233">        }</span>
+<span class="nc" id="L234">    }</span>
+    
+    private void performSubtraction() {
+<span class="nc" id="L237">        System.out.println(&quot;\n=== RESTA ===&quot;);</span>
+        try {
+<span class="nc" id="L239">            System.out.print(&quot;Ingrese minuendo: &quot;);</span>
+<span class="nc" id="L240">            int a = Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L241">            System.out.print(&quot;Ingrese sustraendo: &quot;);</span>
+<span class="nc" id="L242">            int b = Integer.parseInt(scanner.nextLine());</span>
+            
+<span class="nc" id="L244">            int result = calculator.subtract(a, b);</span>
+<span class="nc" id="L245">            System.out.println(&quot;Resultado: &quot; + a + &quot; - &quot; + b + &quot; = &quot; + result);</span>
+<span class="nc" id="L246">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L247">            System.out.println(&quot;Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L248">        }</span>
+<span class="nc" id="L249">    }</span>
+    
+    private void performMultiplication() {
+<span class="nc" id="L252">        System.out.println(&quot;\n=== MULTIPLICACIÓN ===&quot;);</span>
+        try {
+<span class="nc" id="L254">            System.out.print(&quot;Ingrese primer factor: &quot;);</span>
+<span class="nc" id="L255">            int a = Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L256">            System.out.print(&quot;Ingrese segundo factor: &quot;);</span>
+<span class="nc" id="L257">            int b = Integer.parseInt(scanner.nextLine());</span>
+            
+<span class="nc" id="L259">            int result = calculator.multiply(a, b);</span>
+<span class="nc" id="L260">            System.out.println(&quot;Resultado: &quot; + a + &quot; × &quot; + b + &quot; = &quot; + result);</span>
+<span class="nc" id="L261">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L262">            System.out.println(&quot;Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L263">        }</span>
+<span class="nc" id="L264">    }</span>
+    
+    private void performDivision() {
+<span class="nc" id="L267">        System.out.println(&quot;\n=== DIVISIÓN ===&quot;);</span>
+        try {
+<span class="nc" id="L269">            System.out.print(&quot;Ingrese dividendo: &quot;);</span>
+<span class="nc" id="L270">            int a = Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L271">            System.out.print(&quot;Ingrese divisor: &quot;);</span>
+<span class="nc" id="L272">            int b = Integer.parseInt(scanner.nextLine());</span>
+            
+            try {
+<span class="nc" id="L275">                double result = calculator.divide(a, b);</span>
+<span class="nc" id="L276">                System.out.println(&quot;Resultado: &quot; + a + &quot; ÷ &quot; + b + &quot; = &quot; + result);</span>
+<span class="nc" id="L277">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L278">                System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L279">            }</span>
+<span class="nc" id="L280">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L281">            System.out.println(&quot;Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L282">        }</span>
+<span class="nc" id="L283">    }</span>
+    
+    private void performFactorial() {
+<span class="nc" id="L286">        System.out.println(&quot;\n=== FACTORIAL ===&quot;);</span>
+        try {
+<span class="nc" id="L288">            System.out.print(&quot;Ingrese un número (0-20): &quot;);</span>
+<span class="nc" id="L289">            int n = Integer.parseInt(scanner.nextLine());</span>
+            
+            try {
+<span class="nc" id="L292">                int result = calculator.factorial(n);</span>
+<span class="nc" id="L293">                System.out.println(&quot;Resultado: &quot; + n + &quot;! = &quot; + result);</span>
+<span class="nc" id="L294">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L295">                System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L296">            }</span>
+<span class="nc" id="L297">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L298">            System.out.println(&quot;Error: Debe ingresar un número válido.&quot;);</span>
+<span class="nc" id="L299">        }</span>
+<span class="nc" id="L300">    }</span>
+    
+    private void performPower() {
+<span class="nc" id="L303">        System.out.println(&quot;\n=== POTENCIA ===&quot;);</span>
+        try {
+<span class="nc" id="L305">            System.out.print(&quot;Ingrese base: &quot;);</span>
+<span class="nc" id="L306">            double base = Double.parseDouble(scanner.nextLine());</span>
+<span class="nc" id="L307">            System.out.print(&quot;Ingrese exponente (entero): &quot;);</span>
+<span class="nc" id="L308">            int exponent = Integer.parseInt(scanner.nextLine());</span>
+            
+<span class="nc" id="L310">            double result = calculator.power(base, exponent);</span>
+<span class="nc" id="L311">            System.out.println(&quot;Resultado: &quot; + base + &quot;^&quot; + exponent + &quot; = &quot; + result);</span>
+<span class="nc" id="L312">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L313">            System.out.println(&quot;Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L314">        }</span>
+<span class="nc" id="L315">    }</span>
+    
+    private void performModulo() {
+<span class="nc" id="L318">        System.out.println(&quot;\n=== MÓDULO (RESTO) ===&quot;);</span>
+        try {
+<span class="nc" id="L320">            System.out.print(&quot;Ingrese dividendo: &quot;);</span>
+<span class="nc" id="L321">            int a = Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L322">            System.out.print(&quot;Ingrese divisor: &quot;);</span>
+<span class="nc" id="L323">            int b = Integer.parseInt(scanner.nextLine());</span>
+            
+            try {
+<span class="nc" id="L326">                int result = calculator.modulo(a, b);</span>
+<span class="nc" id="L327">                System.out.println(&quot;Resultado: &quot; + a + &quot; % &quot; + b + &quot; = &quot; + result);</span>
+<span class="nc" id="L328">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L329">                System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L330">            }</span>
+<span class="nc" id="L331">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L332">            System.out.println(&quot;Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L333">        }</span>
+<span class="nc" id="L334">    }</span>
+    
+    private void performMathematicalModulo() {
+<span class="nc" id="L337">        System.out.println(&quot;\n=== MÓDULO MATEMÁTICO ===&quot;);</span>
+        try {
+<span class="nc" id="L339">            System.out.print(&quot;Ingrese dividendo: &quot;);</span>
+<span class="nc" id="L340">            int a = Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L341">            System.out.print(&quot;Ingrese divisor: &quot;);</span>
+<span class="nc" id="L342">            int b = Integer.parseInt(scanner.nextLine());</span>
+            
+            try {
+<span class="nc" id="L345">                int result = calculator.mathematicalModulo(a, b);</span>
+<span class="nc" id="L346">                System.out.println(&quot;Resultado: &quot; + a + &quot; mod &quot; + b + &quot; = &quot; + result);</span>
+<span class="nc" id="L347">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L348">                System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L349">            }</span>
+<span class="nc" id="L350">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L351">            System.out.println(&quot;Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L352">        }</span>
+<span class="nc" id="L353">    }</span>
+    
+    private void performSquareRoot() {
+<span class="nc" id="L356">        System.out.println(&quot;\n=== RAÍZ CUADRADA ===&quot;);</span>
+        try {
+<span class="nc" id="L358">            System.out.print(&quot;Ingrese un número: &quot;);</span>
+<span class="nc" id="L359">            double n = Double.parseDouble(scanner.nextLine());</span>
+            
+            try {
+<span class="nc" id="L362">                double result = calculator.sqrt(n);</span>
+<span class="nc" id="L363">                System.out.println(&quot;Resultado: √&quot; + n + &quot; = &quot; + result);</span>
+<span class="nc" id="L364">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L365">                System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L366">            }</span>
+<span class="nc" id="L367">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L368">            System.out.println(&quot;Error: Debe ingresar un número válido.&quot;);</span>
+<span class="nc" id="L369">        }</span>
+<span class="nc" id="L370">    }</span>
+    
+    private void performMultipleOperations() {
+<span class="nc" id="L373">        System.out.println(&quot;\n=== MÚLTIPLES OPERACIONES ===&quot;);</span>
+        try {
+<span class="nc" id="L375">            System.out.print(&quot;Ingrese primer número: &quot;);</span>
+<span class="nc" id="L376">            int a = Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L377">            System.out.print(&quot;Ingrese segundo número: &quot;);</span>
+<span class="nc" id="L378">            int b = Integer.parseInt(scanner.nextLine());</span>
+            
+<span class="nc" id="L380">            int sum = calculator.add(a, b);</span>
+<span class="nc" id="L381">            int sub = calculator.subtract(a, b);</span>
+<span class="nc" id="L382">            int mul = calculator.multiply(a, b);</span>
+<span class="nc" id="L383">            double div = calculator.divide(a, b);</span>
+<span class="nc" id="L384">            int mod = calculator.modulo(a, b);</span>
+            
+<span class="nc" id="L386">            System.out.println(&quot;\nResultados para &quot; + a + &quot; y &quot; + b + &quot;:&quot;);</span>
+<span class="nc" id="L387">            System.out.println(&quot;Suma: &quot; + sum);</span>
+<span class="nc" id="L388">            System.out.println(&quot;Resta: &quot; + sub);</span>
+<span class="nc" id="L389">            System.out.println(&quot;Multiplicación: &quot; + mul);</span>
+<span class="nc" id="L390">            System.out.println(&quot;División: &quot; + div);</span>
+<span class="nc" id="L391">            System.out.println(&quot;Módulo: &quot; + mod);</span>
+<span class="nc" id="L392">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L393">            System.out.println(&quot;Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L394">        } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L395">            System.out.println(&quot;Error en operación: &quot; + e.getMessage());</span>
+<span class="nc" id="L396">        }</span>
+<span class="nc" id="L397">    }</span>
+    
+    // ========== MÉTODOS PARA VALIDACIÓN DE EMAIL ==========
+    
+    private void validateEmail() {
+<span class="nc" id="L402">        System.out.println(&quot;\n=== VALIDAR EMAIL ===&quot;);</span>
+<span class="nc" id="L403">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L404">        String email = scanner.nextLine();</span>
+        
+<span class="nc" id="L406">        boolean isValid = emailValidator.isValidEmail(email);</span>
+<span class="nc bnc" id="L407" title="All 2 branches missed.">        System.out.println(&quot;El email '&quot; + email + &quot;' es &quot; + (isValid ? &quot;VÁLIDO&quot; : &quot;INVÁLIDO&quot;));</span>
+<span class="nc" id="L408">    }</span>
+    
+    private void extractDomain() {
+<span class="nc" id="L411">        System.out.println(&quot;\n=== EXTRAER DOMINIO ===&quot;);</span>
+<span class="nc" id="L412">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L413">        String email = scanner.nextLine();</span>
+        
+<span class="nc" id="L415">        String domain = emailValidator.extractDomain(email);</span>
+<span class="nc bnc" id="L416" title="All 2 branches missed.">        if (!domain.isEmpty()) {</span>
+<span class="nc" id="L417">            System.out.println(&quot;Dominio extraído: &quot; + domain);</span>
+        } else {
+<span class="nc" id="L419">            System.out.println(&quot;No se pudo extraer dominio (email inválido)&quot;);</span>
+        }
+<span class="nc" id="L421">    }</span>
+    
+    private void checkGenericEmail() {
+<span class="nc" id="L424">        System.out.println(&quot;\n=== VERIFICAR EMAIL GENÉRICO ===&quot;);</span>
+<span class="nc" id="L425">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L426">        String email = scanner.nextLine();</span>
+        
+<span class="nc" id="L428">        boolean isGeneric = emailValidator.isGenericEmail(email);</span>
+<span class="nc bnc" id="L429" title="All 2 branches missed.">        System.out.println(&quot;El email '&quot; + email + &quot;' es &quot; + (isGeneric ? &quot;GENÉRICO&quot; : &quot;NO GENÉRICO&quot;));</span>
+<span class="nc" id="L430">    }</span>
+    
+    private void checkCorporateEmail() {
+<span class="nc" id="L433">        System.out.println(&quot;\n=== VERIFICAR EMAIL CORPORATIVO ===&quot;);</span>
+<span class="nc" id="L434">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L435">        String email = scanner.nextLine();</span>
+        
+<span class="nc" id="L437">        boolean isCorporate = emailValidator.isCorporateEmail(email);</span>
+<span class="nc bnc" id="L438" title="All 2 branches missed.">        System.out.println(&quot;El email '&quot; + email + &quot;' es &quot; + (isCorporate ? &quot;CORPORATIVO&quot; : &quot;NO CORPORATIVO&quot;));</span>
+<span class="nc" id="L439">    }</span>
+    
+    private void checkSpecificDomain() {
+<span class="nc" id="L442">        System.out.println(&quot;\n=== VERIFICAR DOMINIO ESPECÍFICO ===&quot;);</span>
+<span class="nc" id="L443">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L444">        String email = scanner.nextLine();</span>
+<span class="nc" id="L445">        System.out.print(&quot;Ingrese dominio a verificar: &quot;);</span>
+<span class="nc" id="L446">        String domain = scanner.nextLine();</span>
+        
+<span class="nc" id="L448">        boolean isFromDomain = emailValidator.isFromDomain(email, domain);</span>
+<span class="nc" id="L449">        System.out.println(&quot;El email '&quot; + email + &quot;' &quot; + </span>
+<span class="nc bnc" id="L450" title="All 2 branches missed.">                          (isFromDomain ? &quot;SÍ pertenece&quot; : &quot;NO pertenece&quot;) + </span>
+                          &quot; al dominio '&quot; + domain + &quot;'&quot;);
+<span class="nc" id="L452">    }</span>
+    
+    private void validateDomainList() {
+<span class="nc" id="L455">        System.out.println(&quot;\n=== VALIDAR CONTRA LISTA DE DOMINIOS ===&quot;);</span>
+<span class="nc" id="L456">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L457">        String email = scanner.nextLine();</span>
+        
+<span class="nc" id="L459">        System.out.print(&quot;Ingrese dominios permitidos (separados por comas): &quot;);</span>
+<span class="nc" id="L460">        String domainsInput = scanner.nextLine();</span>
+<span class="nc" id="L461">        String[] domains = domainsInput.split(&quot;,&quot;);</span>
+        
+        // Limpiar espacios
+<span class="nc bnc" id="L464" title="All 2 branches missed.">        for (int i = 0; i &lt; domains.length; i++) {</span>
+<span class="nc" id="L465">            domains[i] = domains[i].trim();</span>
+        }
+        
+<span class="nc" id="L468">        boolean isValid = emailValidator.isValidDomain(email, domains);</span>
+<span class="nc" id="L469">        System.out.println(&quot;El email '&quot; + email + &quot;' es &quot; + </span>
+<span class="nc bnc" id="L470" title="All 2 branches missed.">                          (isValid ? &quot;VÁLIDO&quot; : &quot;INVÁLIDO&quot;) + </span>
+                          &quot; para los dominios especificados&quot;);
+<span class="nc" id="L472">    }</span>
+    
+    // ========== MÉTODOS PARA GESTIÓN DE USUARIOS ==========
+    
+    private void registerUser() {
+<span class="nc" id="L477">        System.out.println(&quot;\n=== REGISTRAR USUARIO ===&quot;);</span>
+<span class="nc" id="L478">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L479">        String email = scanner.nextLine();</span>
+<span class="nc" id="L480">        System.out.print(&quot;Ingrese contraseña (mín 8 caracteres, 1 mayúscula, 1 número, 1 especial): &quot;);</span>
+<span class="nc" id="L481">        String password = scanner.nextLine();</span>
+        
+        try {
+<span class="nc" id="L484">            boolean success = userService.registerUser(email, password);</span>
+<span class="nc bnc" id="L485" title="All 2 branches missed.">            if (success) {</span>
+<span class="nc" id="L486">                System.out.println(&quot;Usuario registrado exitosamente.&quot;);</span>
+            }
+<span class="nc" id="L488">        } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L489">            System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L490">        }</span>
+<span class="nc" id="L491">    }</span>
+    
+    private void loginUser() {
+<span class="nc" id="L494">        System.out.println(&quot;\n=== INICIAR SESIÓN ===&quot;);</span>
+<span class="nc" id="L495">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L496">        String email = scanner.nextLine();</span>
+<span class="nc" id="L497">        System.out.print(&quot;Ingrese contraseña: &quot;);</span>
+<span class="nc" id="L498">        String password = scanner.nextLine();</span>
+        
+<span class="nc" id="L500">        boolean success = userService.login(email, password);</span>
+<span class="nc bnc" id="L501" title="All 2 branches missed.">        System.out.println(&quot;Login &quot; + (success ? &quot;EXITOSO&quot; : &quot;FALLIDO&quot;));</span>
+<span class="nc" id="L502">    }</span>
+    
+    private void checkUserStatus() {
+<span class="nc" id="L505">        System.out.println(&quot;\n=== ESTADO DE USUARIO ===&quot;);</span>
+<span class="nc" id="L506">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L507">        String email = scanner.nextLine();</span>
+        
+<span class="nc" id="L509">        String status = userService.getUserStatus(email);</span>
+<span class="nc" id="L510">        System.out.println(&quot;Estado del usuario: &quot; + status);</span>
+<span class="nc" id="L511">    }</span>
+    
+    private void changePassword() {
+<span class="nc" id="L514">        System.out.println(&quot;\n=== CAMBIAR CONTRASEÑA ===&quot;);</span>
+<span class="nc" id="L515">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L516">        String email = scanner.nextLine();</span>
+<span class="nc" id="L517">        System.out.print(&quot;Ingrese contraseña actual: &quot;);</span>
+<span class="nc" id="L518">        String oldPassword = scanner.nextLine();</span>
+<span class="nc" id="L519">        System.out.print(&quot;Ingrese nueva contraseña: &quot;);</span>
+<span class="nc" id="L520">        String newPassword = scanner.nextLine();</span>
+        
+<span class="nc" id="L522">        boolean success = userService.changePassword(email, oldPassword, newPassword);</span>
+<span class="nc bnc" id="L523" title="All 2 branches missed.">        System.out.println(&quot;Cambio de contraseña &quot; + (success ? &quot;EXITOSO&quot; : &quot;FALLIDO&quot;));</span>
+<span class="nc" id="L524">    }</span>
+    
+    private void checkUserExists() {
+<span class="nc" id="L527">        System.out.println(&quot;\n=== VERIFICAR USUARIO EXISTENTE ===&quot;);</span>
+<span class="nc" id="L528">        System.out.print(&quot;Ingrese email: &quot;);</span>
+<span class="nc" id="L529">        String email = scanner.nextLine();</span>
+        
+<span class="nc" id="L531">        boolean exists = userService.userExists(email);</span>
+<span class="nc bnc" id="L532" title="All 2 branches missed.">        System.out.println(&quot;El usuario &quot; + (exists ? &quot;EXISTE&quot; : &quot;NO EXISTE&quot;) + &quot; en el sistema.&quot;);</span>
+<span class="nc" id="L533">    }</span>
+    
+    // ========== MÉTODO PARA EJECUTAR TESTS ==========
+    
+    private void runAllTests() {
+<span class="nc" id="L538">        System.out.println(&quot;\n=== EJECUTANDO TESTS AUTOMÁTICOS ===&quot;);</span>
+<span class="nc" id="L539">        System.out.println(&quot;Esta función ejecuta las pruebas unitarias programáticamente.&quot;);</span>
+<span class="nc" id="L540">        System.out.println(&quot;Nota: Para una cobertura completa, use 'mvn test' en la terminal.\n&quot;);</span>
+        
+        // Aquí podrías agregar lógica para ejecutar tests programáticamente
+<span class="nc" id="L543">        System.out.println(&quot;Funcionalidad en desarrollo...&quot;);</span>
+<span class="nc" id="L544">        System.out.println(&quot;Por ahora, ejecute 'mvn test' en la terminal para ver todos los tests.&quot;);</span>
+<span class="nc" id="L545">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

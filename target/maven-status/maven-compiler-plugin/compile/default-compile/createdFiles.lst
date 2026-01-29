@@ -1,0 +1,5 @@
+com\tar2\MainApp.class
+com\tar2\calculator\Calculator.class
+com\tar2\service\UserService.class
+com\tar2\ui\ConsoleUI.class
+com\tar2\validator\EmailValidator.class

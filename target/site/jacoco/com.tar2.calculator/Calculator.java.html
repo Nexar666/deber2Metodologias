@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Calculator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Validación TAR2</a> &gt; <a href="index.source.html" class="el_package">com.tar2.calculator</a> &gt; <span class="el_source">Calculator.java</span></div><h1>Calculator.java</h1><pre class="source lang-java linenums">package com.tar2.calculator;
+
+/**
+ * Clase Calculator para operaciones matemáticas básicas.
+ * Incluye métodos para suma, resta, multiplicación, división y factorial.
+ */
+<span class="fc" id="L7">public class Calculator {</span>
+    
+    /**
+     * Suma dos números enteros.
+     * @param a Primer número
+     * @param b Segundo número
+     * @return Resultado de la suma
+     */
+    public int add(int a, int b) {
+<span class="fc" id="L16">        return a + b;</span>
+    }
+    
+    /**
+     * Resta dos números enteros.
+     * @param a Minuendo
+     * @param b Sustraendo
+     * @return Resultado de la resta
+     */
+    public int subtract(int a, int b) {
+<span class="fc" id="L26">        return a - b;</span>
+    }
+    
+    /**
+     * Multiplica dos números enteros.
+     * @param a Primer factor
+     * @param b Segundo factor
+     * @return Resultado de la multiplicación
+     */
+    public int multiply(int a, int b) {
+<span class="fc" id="L36">        return a * b;</span>
+    }
+    
+    /**
+     * Divide dos números enteros.
+     * @param a Dividendo
+     * @param b Divisor
+     * @return Resultado de la división como double
+     * @throws IllegalArgumentException si el divisor es cero
+     */
+    public double divide(int a, int b) {
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (b == 0) {</span>
+<span class="fc" id="L48">            throw new IllegalArgumentException(&quot;Divisor cannot be zero&quot;);</span>
+        }
+<span class="fc" id="L50">        return (double) a / b;</span>
+    }
+    
+    /**
+     * Calcula el factorial de un número.
+     * @param n Número para calcular factorial
+     * @return Factorial de n
+     * @throws IllegalArgumentException si n es negativo
+     */
+    public int factorial(int n) {
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        if (n &lt; 0) {</span>
+<span class="fc" id="L61">            throw new IllegalArgumentException(&quot;Number must be non-negative&quot;);</span>
+        }
+<span class="fc bfc" id="L63" title="All 4 branches covered.">        if (n == 0 || n == 1) {</span>
+<span class="fc" id="L64">            return 1;</span>
+        }
+        
+<span class="fc" id="L67">        int result = 1;</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        for (int i = 2; i &lt;= n; i++) {</span>
+<span class="fc" id="L69">            result *= i;</span>
+        }
+<span class="fc" id="L71">        return result;</span>
+    }
+    
+    /**
+     * Calcula la potencia de un número.
+     * @param base Base
+     * @param exponent Exponente
+     * @return Resultado de la potencia
+     */
+    public double power(double base, int exponent) {
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        if (exponent == 0) {</span>
+<span class="fc" id="L82">            return 1;</span>
+        }
+        
+<span class="fc" id="L85">        double result = 1;</span>
+<span class="fc" id="L86">        int absExponent = Math.abs(exponent);</span>
+        
+<span class="fc bfc" id="L88" title="All 2 branches covered.">        for (int i = 0; i &lt; absExponent; i++) {</span>
+<span class="fc" id="L89">            result *= base;</span>
+        }
+        
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        return exponent &gt; 0 ? result : 1 / result;</span>
+    }
+    
+    /**
+     * Calcula el módulo (resto) de la división entre dos números.
+     * Usa el operador % de Java que puede devolver valores negativos
+     * para números negativos.
+     * @param a Dividendo
+     * @param b Divisor
+     * @return Resultado del módulo (resto de la división)
+     * @throws IllegalArgumentException si el divisor es cero
+     */
+    public int modulo(int a, int b) {
+<span class="fc bfc" id="L105" title="All 2 branches covered.">        if (b == 0) {</span>
+<span class="fc" id="L106">            throw new IllegalArgumentException(&quot;Divisor cannot be zero&quot;);</span>
+        }
+<span class="fc" id="L108">        return a % b;</span>
+    }
+    
+    /**
+     * Calcula el módulo matemático (siempre positivo).
+     * Para números negativos, ajusta el resultado para que sea positivo.
+     * @param a Dividendo
+     * @param b Divisor
+     * @return Módulo matemático (siempre entre 0 y |b|-1)
+     * @throws IllegalArgumentException si el divisor es cero
+     */
+    public int mathematicalModulo(int a, int b) {
+<span class="fc bfc" id="L120" title="All 2 branches covered.">        if (b == 0) {</span>
+<span class="fc" id="L121">            throw new IllegalArgumentException(&quot;Divisor cannot be zero&quot;);</span>
+        }
+<span class="fc" id="L123">        int result = a % b;</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">        return result &gt;= 0 ? result : result + Math.abs(b);</span>
+    }
+    
+    /**
+     * Calcula la raíz cuadrada de un número.
+     * @param n Número para calcular raíz cuadrada
+     * @return Raíz cuadrada aproximada
+     * @throws IllegalArgumentException si n es negativo
+     */
+    public double sqrt(double n) {
+<span class="fc bfc" id="L134" title="All 2 branches covered.">        if (n &lt; 0) {</span>
+<span class="fc" id="L135">            throw new IllegalArgumentException(&quot;Cannot calculate square root of negative number&quot;);</span>
+        }
+<span class="fc bfc" id="L137" title="All 2 branches covered.">        if (n == 0) {</span>
+<span class="fc" id="L138">            return 0;</span>
+        }
+        
+        // Método de Newton para raíz cuadrada
+<span class="fc" id="L142">        double x = n;</span>
+<span class="fc" id="L143">        double epsilon = 0.000001;</span>
+        
+<span class="fc bfc" id="L145" title="All 2 branches covered.">        while (Math.abs(x * x - n) &gt; epsilon) {</span>
+<span class="fc" id="L146">            x = (x + n / x) / 2;</span>
+        }
+        
+<span class="fc" id="L149">        return x;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

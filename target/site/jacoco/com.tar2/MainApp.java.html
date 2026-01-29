@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainApp.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Validación TAR2</a> &gt; <a href="index.source.html" class="el_package">com.tar2</a> &gt; <span class="el_source">MainApp.java</span></div><h1>MainApp.java</h1><pre class="source lang-java linenums">package com.tar2;
+
+/**
+ * Aplicación principal simplificada para pruebas
+ */
+<span class="nc" id="L6">public class MainApp {</span>
+    public static void main(String[] args) {
+<span class="nc" id="L8">        System.out.println(&quot;=== SISTEMA DE VALIDACIÓN TAR2 ===&quot;);</span>
+<span class="nc" id="L9">        System.out.println(&quot;Aplicación cargada exitosamente!&quot;);</span>
+<span class="nc" id="L10">        System.out.println(&quot;Para ejecutar la interfaz completa:&quot;);</span>
+<span class="nc" id="L11">        System.out.println(&quot;1. Asegúrate de que ConsoleUI existe&quot;);</span>
+<span class="nc" id="L12">        System.out.println(&quot;2. Ejecuta: mvn compile exec:java&quot;);</span>
+        
+        // Si ConsoleUI existe, intenta cargarlo
+        try {
+<span class="nc" id="L16">            Class&lt;?&gt; consoleUIClass = Class.forName(&quot;com.tar2.ui.ConsoleUI&quot;);</span>
+<span class="nc" id="L17">            System.out.println(&quot;ConsoleUI encontrado. Iniciando interfaz...&quot;);</span>
+            
+            // Crear instancia y mostrar menú
+<span class="nc" id="L20">            Object uiInstance = consoleUIClass.getDeclaredConstructor().newInstance();</span>
+<span class="nc" id="L21">            consoleUIClass.getMethod(&quot;showMainMenu&quot;).invoke(uiInstance);</span>
+            
+<span class="nc" id="L23">        } catch (ClassNotFoundException e) {</span>
+<span class="nc" id="L24">            System.out.println(&quot;ConsoleUI no encontrado. Creando interfaz básica...&quot;);</span>
+<span class="nc" id="L25">            showBasicMenu();</span>
+<span class="nc" id="L26">        } catch (Exception e) {</span>
+<span class="nc" id="L27">            System.out.println(&quot;Error al iniciar ConsoleUI: &quot; + e.getMessage());</span>
+<span class="nc" id="L28">            showBasicMenu();</span>
+<span class="nc" id="L29">        }</span>
+<span class="nc" id="L30">    }</span>
+    
+    private static void showBasicMenu() {
+<span class="nc" id="L33">        System.out.println(&quot;\n=== MENÚ BÁSICO ===&quot;);</span>
+<span class="nc" id="L34">        System.out.println(&quot;1. Probar calculadora básica&quot;);</span>
+<span class="nc" id="L35">        System.out.println(&quot;2. Validar email básico&quot;);</span>
+<span class="nc" id="L36">        System.out.println(&quot;3. Salir&quot;);</span>
+<span class="nc" id="L37">        System.out.println(&quot;\nNota: Para la interfaz completa, asegúrate de crear ConsoleUI&quot;);</span>
+        
+        // Aquí podrías agregar lógica básica si quieres
+<span class="nc" id="L40">        System.out.println(&quot;\nEjecuta 'mvn test' para ver los tests funcionando.&quot;);</span>
+<span class="nc" id="L41">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
